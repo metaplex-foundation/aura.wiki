@@ -1,1 +1,3 @@
-How to launch Aura node
+How to launch Aura node.
+
+Coming soon...
