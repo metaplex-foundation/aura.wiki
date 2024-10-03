@@ -215,10 +215,12 @@ Below is a description of the data stored in each database.
 
 Stores static information about assets, such as immutable properties.
 
-### Key
+**Key**
+
 - asset pubkey
 
-### Fields
+**Fields**
+
 - pubkey
 - specification_asset_class
 - royalty_target_type
@@ -229,10 +231,12 @@ Stores static information about assets, such as immutable properties.
 
 Holds dynamic details of assets.
 
-### Key
+**Key**
+
 - asset pubkey
 
-### Fields
+**Fields**
+
 - pubkey
 - is_compressible
 - is_compressed
@@ -263,10 +267,12 @@ Holds dynamic details of assets.
 
 Stores a mapping between metadata and the mint accounts to not calculate metadata key each time.
 
-### Key
+**Key**
+
 - metadata pubkey
 
-### Fields
+**Fields**
+
 - pubkey
 - mint_key
 
@@ -274,10 +280,12 @@ Stores a mapping between metadata and the mint accounts to not calculate metadat
 
 Stores data related to the authority or control over the asset.
 
-### Key
+**Key**
+
 - asset pubkey
 
-### Fields
+**Fields**
+
 - pubkey
 - authority
 - slot_updated
@@ -287,10 +295,12 @@ Stores data related to the authority or control over the asset.
 
 Contains data about the current owner of each asset.
 
-### Key
+**Key**
+
 - asset pubkey
 
-### Fields
+**Fields**
+
 - pubkey
 - owner
 - delegate
@@ -301,10 +311,12 @@ Contains data about the current owner of each asset.
 
 Stores leaf data related to assets as part of a Merkle tree structure.
 
-### Key
+**Key**
+
 - asset pubkey
 
-### Fields
+**Fields**
+
 - pubkey
 - tree_id
 - leaf
@@ -318,10 +330,12 @@ Stores leaf data related to assets as part of a Merkle tree structure.
 
 Contains collection-level data for assets that belong to specific collections.
 
-### Key
+**Key**
+
 - asset pubkey
 
-### Fields
+**Fields**
+
 - pubkey
 - collection
 - is_collection_verified
@@ -331,10 +345,12 @@ Contains collection-level data for assets that belong to specific collections.
 
 Stores off-chain data associated with the assets, such as metadata(JSON file).
 
-### Key
+**Key**
+
 - url
 
-### Fields
+**Fields**
+
 - url
 - metadata
 
@@ -342,10 +358,12 @@ Stores off-chain data associated with the assets, such as metadata(JSON file).
 
 Holds CLItem data emited by Account compression program during instruction execution.
 
-### Key
+**Key**
+
 - Merkle tree node id + tree pubkey
 
-### Fields
+**Fields**
+
 - cli_node_idx
 - cli_tree_key
 - cli_leaf_idx
@@ -358,10 +376,12 @@ Holds CLItem data emited by Account compression program during instruction execu
 
 Stores leaf nodes from the Merkle tree.
 
-### Key
+**Key**
+
 - Merkle tree node id + tree pubkey
 
-### Fields
+**Fields**
+
 - cli_leaf_idx
 - cli_tree_key
 - cli_node_idx
@@ -370,72 +390,84 @@ Stores leaf nodes from the Merkle tree.
 
 Stores slots numbers with transactions related to Bubblegum program.
 
-### Key
+**Key**
+
 - slot number
 
 12. **IngestableSlots**
 
 Stores slots numbers that require to be processed. This column family is populated by backfiller if it works either in IngestPersisted or PersistAndIngest mode.
 
-### Key
+**Key**
+
 - slot number
 
 13. **ForceReingestableSlots**
 
 Stores slots numbers which we have to re-parse because of gap in data. This column family is used only if sequence_consistent_checker is active. If it found a gap in tree sequence it writes slots which has to be re-parse to this column. And then slot_force_persister is iterating over these slots, download blocks and parse them.
 
-### Key
+**Key**
+
 - slot number
 
 14. **RawBlock**
 
 Stores raw block data in CBOR format.
 
-### Key
+**Key**
+
 - block number
 
-### Fields
+**Fields**
+
 - data
 
 15. **AssetsUpdateIdx**
 
 Stores the index of updated assets. This column is used by synchronizer to keep RocksDB and PostgreSQL in sync.
 
-### Key
+**Key**
+
 - sequence + slot + pubkey
 
 16. **SlotAssetIdx**
 
 Maps slots to asset updates.
 
-### Key
+**Key**
+
 - slot + pubkey
 
 17. **TreeSeqIdx**
 
 Stores the sequence index for Merkle trees. Every sequence update is saved here.
 
-### Key
+**Key**
+
 - tree pubkey + sequence
 
-### Fields
+**Fields**
+
 - slot
 
 18. **TreesGaps**
 
 Stores pubkeys of trees which has gaps in sequences.
 
-### Key
+**Key**
+
 - tree pubkey
 
 19. **TokenMetadataEdition**
 
 Stores either Edition or MasterEdition information.
 
-### Key
+**Key**
+
 - asset pubkey
 
-### Fields
+**Fields**
+
 **Edition**
 - key
 - parent
@@ -452,10 +484,12 @@ Stores either Edition or MasterEdition information.
 
 Contains data about token accounts
 
-### Key
+**Key**
+
 - asset pubkey
 
-### Fields
+**Fields**
+
 - pubkey
 - mint
 - delegate
@@ -470,10 +504,12 @@ Contains data about token accounts
 
 Stores bool flag is wallet's token balance is zero or not.
 
-### Key
+**Key**
+
 - owner wallet + token account pubkey
 
-### Fields
+**Fields**
+
 - is_zero_balance
 - write_version
 
@@ -481,10 +517,12 @@ Stores bool flag is wallet's token balance is zero or not.
 
 Stores bool flag is wallet's token balance is zero or not. But compared to TokenAccountOwnerIdx data sorted by mint as well.
 
-### Key
+**Key**
+
 - mint + owner + token account
 
-### Fields
+**Fields**
+
 - is_zero_balance
 - write_version
 
@@ -492,10 +530,12 @@ Stores bool flag is wallet's token balance is zero or not. But compared to Token
 
 Stores compressed assets signatures.
 
-### Key
+**Key**
+
 - key + leaf id + sequence
 
-### Fields
+**Fields**
+
 - transaction signature
 - instruction name
 - slot
@@ -504,10 +544,12 @@ Stores compressed assets signatures.
 
 A queue for batch mint operations to process.
 
-### Key
+**Key**
+
 - file hash
 
-### Fields
+**Fields**
+
 - file_hash
 - url
 - created_at_slot
@@ -521,10 +563,12 @@ A queue for batch mint operations to process.
 
 Stores batch mints which did not pass verification.
 
-### Key
+**Key**
+
 - status + file hash
 
-### Fields
+**Fields**
+
 - status
 - file_hash
 - url
@@ -537,10 +581,12 @@ Stores batch mints which did not pass verification.
 
 Stores downloaded batch mint information.
 
-### Key
+**Key**
+
 - file hash
 
-### Fields
+**Fields**
+
 - batch_mint
     - tree_id
     - batch_mints
@@ -553,27 +599,32 @@ Stores downloaded batch mint information.
 
 Stores RocksDB migration version.
 
-### Key
+**Key**
+
 - version number
 
 28. **TokenPrice**
 
 Stores token prices in USD by its symbol.
 
-### Key
+**Key**
+
 - token symbol
 
-### Fields
+**Fields**
+
 - price
 
 29. **AssetPreviews**
 
 Represents information about asset preview stored on Storage service.
 
-### Key
+**Key**
+
 - asset's url hash
 
-### Fields
+**Fields**
+
 - size
 - failed
 
@@ -581,10 +632,12 @@ Represents information about asset preview stored on Storage service.
 
 Rocks DB column family that is used as a queue for asset URLs, to be sent to Storage service, where they are downloaded and saved as previews.
 
-### Key
+**Key**
+
 - url
 
-### Fields
+**Fields**
+
 - timestamp
 - download_attempts
 
@@ -592,10 +645,12 @@ Rocks DB column family that is used as a queue for asset URLs, to be sent to Sto
 
 Represents information about background job that can be one time job, or a scheduled job that is launched recurrently with a given interval.
 
-### Key
+**Key**
+
 - job id
 
-### Fields
+**Fields**
+
 - job_id
 - run_interval_sec
 - last_run_epoch_time
@@ -606,10 +661,12 @@ Represents information about background job that can be one time job, or a sched
 
 Stores information about token inscriptions.
 
-### Key
+**Key**
+
 - asset pubkey
 
-### Fields
+**Fields**
+
 - authority
 - root
 - content_type
@@ -624,10 +681,12 @@ Stores information about token inscriptions.
 
 Stores raw inscription data.
 
-### Key
+**Key**
+
 - asset pubkey
 
-### Fields
+**Fields**
+
 - pubkey
 - data
 - write_version
@@ -636,10 +695,12 @@ Stores raw inscription data.
 
 This column family contains sequence updates for each leaf in the tree.
 
-### Key
+**Key**
+
 - set of `Signature+TreeId+leafId`
 
-### Fields
+**Fields**
+
 - data: hash map with slots and sequences
 
 ## PostgreSQL
