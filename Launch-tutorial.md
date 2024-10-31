@@ -5,8 +5,7 @@
 Set up and launch your Solana node according to the official Solana documentation.
 
 ## 2. Download RocksDB Backup from the S3 Bucket
-
-Download the latest RocksDB backup from the S3 bucket.
+Download the latest RocksDB [backup](https://s3vz2.skygroup.cloud/aura/backup_aura_rocksdb_latest.tar.gz).
 
 ## 3. Update the `.env` File
 
