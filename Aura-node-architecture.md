@@ -211,7 +211,7 @@ As mentioned earlier, the Aura node utilizes two types of storage: RocksDB and P
 Below is a description of the data stored in each database.
 
 ## RocksDB
-1. **AssetStaticDetails**
+### **AssetStaticDetails**
 
 Stores static information about assets, such as immutable properties.
 
@@ -227,7 +227,7 @@ Stores static information about assets, such as immutable properties.
 - created_at
 - edition_address
 
-2. **AssetDynamicDetails**
+### **AssetDynamicDetails**
 
 Holds dynamic details of assets.
 
@@ -263,7 +263,7 @@ Holds dynamic details of assets.
 - mpl_core_external_plugins
 - mpl_core_unknown_external_plugins
 
-3. **MetadataMintMap**
+### **MetadataMintMap**
 
 Stores a mapping between metadata and the mint accounts to not calculate metadata key each time.
 
@@ -276,7 +276,7 @@ Stores a mapping between metadata and the mint accounts to not calculate metadat
 - pubkey
 - mint_key
 
-4. **AssetAuthority**
+### **AssetAuthority**
 
 Stores data related to the authority or control over the asset.
 
@@ -291,7 +291,7 @@ Stores data related to the authority or control over the asset.
 - slot_updated
 - write_version
 
-5. **AssetOwner**
+### **AssetOwner**
 
 Contains data about the current owner of each asset.
 
@@ -307,7 +307,7 @@ Contains data about the current owner of each asset.
 - owner_type
 - owner_delegate_seq
 
-6. **AssetLeaf**
+### **AssetLeaf**
 
 Stores leaf data related to assets as part of a Merkle tree structure.
 
@@ -326,7 +326,7 @@ Stores leaf data related to assets as part of a Merkle tree structure.
 - leaf_seq
 - slot_updated
 
-7. **AssetCollection**
+### **AssetCollection**
 
 Contains collection-level data for assets that belong to specific collections.
 
@@ -341,7 +341,7 @@ Contains collection-level data for assets that belong to specific collections.
 - is_collection_verified
 - authority
 
-8. **OffChainData**
+### **OffChainData**
 
 Stores off-chain data associated with the assets, such as metadata(JSON file).
 
@@ -354,7 +354,7 @@ Stores off-chain data associated with the assets, such as metadata(JSON file).
 - url
 - metadata
 
-9. **ClItem**
+### **ClItem**
 
 Holds CLItem data emited by Account compression program during instruction execution.
 
@@ -372,7 +372,7 @@ Holds CLItem data emited by Account compression program during instruction execu
 - cli_hash
 - slot_updated
 
-10. **ClLeaf**
+### **ClLeaf**
 
 Stores leaf nodes from the Merkle tree.
 
@@ -386,7 +386,7 @@ Stores leaf nodes from the Merkle tree.
 - cli_tree_key
 - cli_node_idx
 
-11. **BubblegumSlots**
+### **BubblegumSlots**
 
 Stores slots numbers with transactions related to Bubblegum program.
 
@@ -394,7 +394,7 @@ Stores slots numbers with transactions related to Bubblegum program.
 
 - slot number
 
-12. **IngestableSlots**
+### **IngestableSlots**
 
 Stores slots numbers that require to be processed. This column family is populated by backfiller if it works either in IngestPersisted or PersistAndIngest mode.
 
@@ -402,7 +402,7 @@ Stores slots numbers that require to be processed. This column family is populat
 
 - slot number
 
-13. **ForceReingestableSlots**
+### **ForceReingestableSlots**
 
 Stores slots numbers which we have to re-parse because of gap in data. This column family is used only if sequence_consistent_checker is active. If it found a gap in tree sequence it writes slots which has to be re-parse to this column. And then slot_force_persister is iterating over these slots, download blocks and parse them.
 
@@ -410,7 +410,7 @@ Stores slots numbers which we have to re-parse because of gap in data. This colu
 
 - slot number
 
-14. **RawBlock**
+### **RawBlock**
 
 Stores raw block data in CBOR format.
 
@@ -422,7 +422,7 @@ Stores raw block data in CBOR format.
 
 - data
 
-15. **AssetsUpdateIdx**
+### **AssetsUpdateIdx**
 
 Stores the index of updated assets. This column is used by synchronizer to keep RocksDB and PostgreSQL in sync.
 
@@ -430,7 +430,7 @@ Stores the index of updated assets. This column is used by synchronizer to keep 
 
 - sequence + slot + pubkey
 
-16. **SlotAssetIdx**
+### **SlotAssetIdx**
 
 Maps slots to asset updates.
 
@@ -438,7 +438,7 @@ Maps slots to asset updates.
 
 - slot + pubkey
 
-17. **TreeSeqIdx**
+### **TreeSeqIdx**
 
 Stores the sequence index for Merkle trees. Every sequence update is saved here.
 
@@ -450,7 +450,7 @@ Stores the sequence index for Merkle trees. Every sequence update is saved here.
 
 - slot
 
-18. **TreesGaps**
+### **TreesGaps**
 
 Stores pubkeys of trees which has gaps in sequences.
 
@@ -458,7 +458,7 @@ Stores pubkeys of trees which has gaps in sequences.
 
 - tree pubkey
 
-19. **TokenMetadataEdition**
+### **TokenMetadataEdition**
 
 Stores either Edition or MasterEdition information.
 
@@ -480,7 +480,7 @@ Stores either Edition or MasterEdition information.
 - max_supply
 - write_version
 
-20. **TokenAccount**
+### **TokenAccount**
 
 Contains data about token accounts
 
@@ -500,7 +500,7 @@ Contains data about token accounts
 - amount
 - write_version
 
-21. **TokenAccountOwnerIdx**
+### **TokenAccountOwnerIdx**
 
 Stores bool flag is wallet's token balance is zero or not.
 
@@ -513,7 +513,7 @@ Stores bool flag is wallet's token balance is zero or not.
 - is_zero_balance
 - write_version
 
-22. **TokenAccountMintOwnerIdx**
+### **TokenAccountMintOwnerIdx**
 
 Stores bool flag is wallet's token balance is zero or not. But compared to TokenAccountOwnerIdx data sorted by mint as well.
 
@@ -526,7 +526,7 @@ Stores bool flag is wallet's token balance is zero or not. But compared to Token
 - is_zero_balance
 - write_version
 
-23. **AssetSignature**
+### **AssetSignature**
 
 Stores compressed assets signatures.
 
@@ -540,7 +540,7 @@ Stores compressed assets signatures.
 - instruction name
 - slot
 
-24. **BatchMintToVerify**
+### **BatchMintToVerify**
 
 A queue for batch mint operations to process.
 
@@ -559,7 +559,7 @@ A queue for batch mint operations to process.
 - staker
 - collection_mint
 
-25. **FailedBatchMint**
+### **FailedBatchMint**
 
 Stores batch mints which did not pass verification.
 
@@ -577,7 +577,7 @@ Stores batch mints which did not pass verification.
 - download_attempts
 - staker
 
-26. **BatchMintWithStaker**
+### **BatchMintWithStaker**
 
 Stores downloaded batch mint information.
 
@@ -595,7 +595,7 @@ Stores downloaded batch mint information.
     - max_buffer_size
 - staker
 
-27. **MigrationVersions**
+### **MigrationVersions**
 
 Stores RocksDB migration version.
 
@@ -603,7 +603,7 @@ Stores RocksDB migration version.
 
 - version number
 
-28. **TokenPrice**
+### **TokenPrice**
 
 Stores token prices in USD by its symbol.
 
@@ -615,7 +615,7 @@ Stores token prices in USD by its symbol.
 
 - price
 
-29. **AssetPreviews**
+### **AssetPreviews**
 
 Represents information about asset preview stored on Storage service.
 
@@ -628,7 +628,7 @@ Represents information about asset preview stored on Storage service.
 - size
 - failed
 
-30. **UrlToDownload**
+### **UrlToDownload**
 
 Rocks DB column family that is used as a queue for asset URLs, to be sent to Storage service, where they are downloaded and saved as previews.
 
@@ -641,7 +641,7 @@ Rocks DB column family that is used as a queue for asset URLs, to be sent to Sto
 - timestamp
 - download_attempts
 
-31. **ScheduledJob**
+### **ScheduledJob**
 
 Represents information about background job that can be one time job, or a scheduled job that is launched recurrently with a given interval.
 
@@ -657,7 +657,7 @@ Represents information about background job that can be one time job, or a sched
 - last_run_status
 - state
 
-32. **Inscription**
+### **Inscription**
 
 Stores information about token inscriptions.
 
@@ -677,7 +677,7 @@ Stores information about token inscriptions.
 - validation_hash
 - write_version
 
-33. **InscriptionData**
+### **InscriptionData**
 
 Stores raw inscription data.
 
@@ -691,7 +691,7 @@ Stores raw inscription data.
 - data
 - write_version
 
-34. **LeafSignature**
+### **LeafSignature**
 
 This column family contains sequence updates for each leaf in the tree.
 
